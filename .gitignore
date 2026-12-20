@@ -1,0 +1,10 @@
+﻿backend/vendor/
+vendor/
+backend/.env
+.env
+backend/node_modules/
+node_modules/
+backend/bootstrap/cache/*.php
+backend/storage/*.key
+.DS_Store
+Thumbs.db

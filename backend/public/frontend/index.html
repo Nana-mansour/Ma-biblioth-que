@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalogue Bibliothèque</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body class="bg-light">
+  <div class="container py-4">
+    <h1 class="h3 mb-4">Gestion du catalogue de livres</h1>
+
+    <div id="alert-box"></div>
+    <div class="card mb-4">
+      <div class="card-header fw-bold" id="form-title">Ajouter un livre</div>
+      <div class="card-body">
+        <form id="livre-form" class="row g-3">
+          <input type="hidden" id="livre-id" />
+          <div class="col-md-4">
+            <label class="form-label">Titre</label>
+            <input type="text" id="titre" class="form-control" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Auteur</label>
+            <input type="text" id="auteur" class="form-control" required />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Prix</label>
+            <input type="number" step="0.01" min="0" id="prix" class="form-control" required />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Quantité</label>
+            <input type="number" min="0" id="quantite" class="form-control" required />
+          </div>
+          <div class="col-md-1 d-flex align-items-end gap-1">
+            <button type="submit" class="btn btn-primary w-100" id="submit-btn">OK</button>
+          </div>
+          <div class="col-12 d-none" id="cancel-wrap">
+            <button type="button" class="btn btn-secondary btn-sm" id="cancel-btn">Annuler la modification</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body table-responsive">
+        <table class="table table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Titre</th>
+              <th>Auteur</th>
+              <th>Prix</th>
+              <th>Quantité</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="livres-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
